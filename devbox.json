@@ -5,6 +5,7 @@
     "python": {
       "version": "3.15.2",
       "disable_plugin": true
-    }
+    },
+    "uv": "0.13.13"
   }
 }
