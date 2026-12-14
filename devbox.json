@@ -1,3 +1,10 @@
 {
-  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.23.0/.schema/devbox.schema.json"
+  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.23.0/.schema/devbox.schema.json",
+
+  "packages": {
+    "python": {
+      "version": "3.15.2",
+      "disable_plugin": true
+    }
+  }
 }
