@@ -9,6 +9,10 @@ readme = "README.md"
 
 requires-python = ">=3.15"
 
+dependencies = [
+    "argon2-cffi>=25.1.0",
+]
+
 [project.scripts]
 pad = "proton_authenticator_decrypt:main"
 
