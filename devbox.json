@@ -4,7 +4,8 @@
   "shell": {
     "scripts": {
       "format": "uv run ruff format .",
-      "lint": "uv run ruff check --fix ."
+      "lint": "uv run ruff check --fix .",
+      "type": "uv run ty check ."
     }
   },
 
