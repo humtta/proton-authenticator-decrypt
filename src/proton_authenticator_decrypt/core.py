@@ -44,3 +44,13 @@ def load_export(path: Path) -> Export:
         raise ValueError(f"Unsupported export version: {version!r}")
 
     return EXPORT_VERSIONS[version](data)
+
+
+def write_file(path: Path, data: bytes) -> None:
+    """
+    Write data to a new file.
+
+    Raises FileExistsError instead of overwriting an existing file.
+    """
+    with path.open("wb") as file:
+        file.write(data)
