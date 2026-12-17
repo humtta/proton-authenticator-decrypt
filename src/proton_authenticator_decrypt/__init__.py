@@ -1,1 +1,8 @@
-def main() -> None: ...
+from .cli import cli
+
+
+def main() -> None:
+    """
+    Run the CLI.
+    """
+    cli()
