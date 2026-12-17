@@ -21,3 +21,6 @@ class Export(Protocol):
         Raise ValueError if decryption fails.
         """
         ...
+
+
+EXPORT_VERSIONS: dict[int, type[Export]] = {}
