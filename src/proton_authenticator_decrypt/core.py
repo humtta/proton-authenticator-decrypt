@@ -1,3 +1,5 @@
+from json import loads
+from pathlib import Path
 from typing import Protocol
 
 
@@ -24,3 +26,21 @@ class Export(Protocol):
 
 
 EXPORT_VERSIONS: dict[int, type[Export]] = {}
+
+
+def load_export(path: Path) -> Export:
+    """
+    Read an export file and parse it according to its version.
+
+    Raises ValueError if the file is malformed or its version is unsupported.
+    """
+    try:
+        data = loads(path.read_text(encoding="utf-8"))
+        version = data["version"]
+    except (ValueError, KeyError, TypeError) as error:
+        raise ValueError("Malformed export file") from error
+
+    if type(version) is not int or version not in EXPORT_VERSIONS:
+        raise ValueError(f"Unsupported export version: {version!r}")
+
+    return EXPORT_VERSIONS[version](data)
