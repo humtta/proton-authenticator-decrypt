@@ -2,6 +2,8 @@ from json import loads
 from pathlib import Path
 from typing import Protocol
 
+from .v1 import ExportV1
+
 
 class Export(Protocol):
     """
@@ -25,7 +27,7 @@ class Export(Protocol):
         ...
 
 
-EXPORT_VERSIONS: dict[int, type[Export]] = {}
+EXPORT_VERSIONS: dict[int, type[Export]] = {1: ExportV1}
 
 
 def load_export(path: Path) -> Export:
