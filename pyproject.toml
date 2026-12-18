@@ -16,6 +16,10 @@ dependencies = [
     "typer>=0.29.4",
 ]
 
+[project.urls]
+Repository = "https://github.com/humtta/proton-authenticator-decrypt"
+Issues = "https://github.com/humtta/proton-authenticator-decrypt/issues"
+
 [project.scripts]
 pad = "proton_authenticator_decrypt:main"
 
