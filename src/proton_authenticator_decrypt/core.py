@@ -54,5 +54,5 @@ def write_file(path: Path, data: bytes) -> None:
 
     Raises FileExistsError instead of overwriting an existing file.
     """
-    with path.open("wb") as file:
+    with path.open("xb") as file:
         file.write(data)
