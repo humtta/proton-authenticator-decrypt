@@ -46,3 +46,15 @@ def _input_path(value: str) -> Path:
         raise ArgumentTypeError(f"not a file: {value!r}")
 
     return path
+
+
+def _output_path(value: str) -> Path:
+    """
+    Parse and validate the output file path.
+    """
+    path = Path(value)
+
+    if path.exists():
+        raise ArgumentTypeError(f"file already exists: {value!r}")
+
+    return path
