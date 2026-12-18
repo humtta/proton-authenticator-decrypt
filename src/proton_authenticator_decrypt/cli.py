@@ -1,3 +1,4 @@
+from argparse import ArgumentTypeError
 from pathlib import Path
 from typing import Annotated
 
@@ -30,3 +31,18 @@ def main(input: InputPath, output: OutputPath) -> None:
         raise Exit(code=1) from error
 
     echo(f"Successfully decrypted: {output}")
+
+
+def _input_path(value: str) -> Path:
+    """
+    Parse and validate the input file path.
+    """
+    path = Path(value)
+
+    if not path.exists():
+        raise ArgumentTypeError(f"file does not exist: {value!r}")
+
+    if not path.is_file():
+        raise ArgumentTypeError(f"not a file: {value!r}")
+
+    return path
