@@ -1,4 +1,4 @@
-from argparse import ArgumentTypeError
+from argparse import ArgumentParser, ArgumentTypeError
 from pathlib import Path
 from typing import Annotated
 
@@ -58,3 +58,17 @@ def _output_path(value: str) -> Path:
         raise ArgumentTypeError(f"file already exists: {value!r}")
 
     return path
+
+
+def _build_parser() -> ArgumentParser:
+    """
+    Build the CLI argument parser.
+    """
+    parser = ArgumentParser(
+        description="Decrypt a password-protected Proton Authenticator export."
+    )
+
+    parser.add_argument("input", type=_input_path, help="encrypted export file")
+    parser.add_argument("output", type=_output_path, help="decrypted output file")
+
+    return parser
