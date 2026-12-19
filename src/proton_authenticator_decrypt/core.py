@@ -1,4 +1,4 @@
-from json import loads
+from json import dumps, loads
 from pathlib import Path
 from typing import Protocol
 
@@ -48,3 +48,10 @@ def write_file(path: Path, data: bytes) -> None:
     """
     with path.open("xb") as file:
         file.write(data)
+
+
+def format_json(data: bytes) -> bytes:
+    """
+    Re-encode JSON data with indentation and a trailing newline.
+    """
+    return dumps(loads(data), indent=2, ensure_ascii=False).encode("utf-8") + b"\n"

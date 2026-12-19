@@ -3,7 +3,7 @@ from getpass import getpass
 from importlib.metadata import version
 from pathlib import Path
 
-from .core import load_export, write_file
+from .core import format_json, load_export, write_file
 
 
 def _input_path(value: str) -> Path:
@@ -64,7 +64,7 @@ def run() -> int:
     try:
         export = load_export(args.input)
         password = getpass("Password: ")
-        write_file(args.output, export.decrypt(password))
+        write_file(args.output, format_json(export.decrypt(password)))
     except (ValueError, OSError) as error:
         parser.error(str(error))
 
