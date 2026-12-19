@@ -13,16 +13,12 @@ class Export(Protocol):
     def __init__(self, data: dict) -> None:
         """
         Parse and validate the export data.
-
-        Raise ValueError if it is invalid.
         """
         ...
 
     def decrypt(self, password: str) -> bytes:
         """
         Return the decrypted content.
-
-        Raise ValueError if decryption fails.
         """
         ...
 
@@ -33,8 +29,6 @@ EXPORT_VERSIONS: dict[int, type[Export]] = {1: ExportV1}
 def load_export(path: Path) -> Export:
     """
     Read an export file and parse it according to its version.
-
-    Raises ValueError if the file is malformed or its version is unsupported.
     """
     try:
         data = loads(path.read_text(encoding="utf-8"))
@@ -51,8 +45,6 @@ def load_export(path: Path) -> Export:
 def write_file(path: Path, data: bytes) -> None:
     """
     Write data to a new file.
-
-    Raises FileExistsError instead of overwriting an existing file.
     """
     with path.open("xb") as file:
         file.write(data)

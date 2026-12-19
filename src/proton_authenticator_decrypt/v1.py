@@ -18,8 +18,6 @@ class ExportV1:
     def __init__(self, data: dict) -> None:
         """
         Parse and validate the export data.
-
-        Raises ValueError if it is invalid.
         """
         try:
             self.salt = b64decode(data["salt"], validate=True)
@@ -39,8 +37,6 @@ class ExportV1:
     def decrypt(self, password: str) -> bytes:
         """
         Return the decrypted content.
-
-        Raises ValueError if decryption fails.
         """
         key = hash_secret_raw(
             secret=password.encode("utf-8"),
