@@ -1,4 +1,5 @@
 from argparse import ArgumentParser, ArgumentTypeError
+from getpass import getpass
 from pathlib import Path
 from typing import Annotated
 
@@ -72,3 +73,20 @@ def _build_parser() -> ArgumentParser:
     parser.add_argument("output", type=_output_path, help="decrypted output file")
 
     return parser
+
+
+def run() -> int:
+    """
+    Run the CLI and return the exit status code.
+    """
+    parser = _build_parser()
+    args = parser.parse_args()
+
+    try:
+        export = load_export(args.input)
+        password = getpass("Password: ")
+        write_file(args.output, export.decrypt(password))
+    except (ValueError, OSError) as error:
+        parser.error(str(error))
+
+    return 0
