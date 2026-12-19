@@ -34,10 +34,10 @@ def load_export(path: Path) -> Export:
         data = loads(path.read_text(encoding="utf-8"))
         version = data["version"]
     except (ValueError, KeyError, TypeError) as error:
-        raise ValueError("Malformed export file") from error
+        raise ValueError("malformed export file") from error
 
     if type(version) is not int or version not in EXPORT_VERSIONS:
-        raise ValueError(f"Unsupported export version: {version!r}")
+        raise ValueError(f"unsupported export version: {version!r}")
 
     return EXPORT_VERSIONS[version](data)
 

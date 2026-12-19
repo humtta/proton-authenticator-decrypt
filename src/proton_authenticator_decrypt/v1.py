@@ -23,13 +23,13 @@ class ExportV1:
             self.salt = b64decode(data["salt"], validate=True)
             content = b64decode(data["content"], validate=True)
         except (ValueError, KeyError, TypeError) as error:
-            raise ValueError("Malformed export file") from error
+            raise ValueError("malformed export file") from error
 
         if len(self.salt) != SALT_SIZE:
-            raise ValueError("Invalid salt length")
+            raise ValueError("invalid salt length")
 
         if len(content) < NONCE_SIZE + TAG_SIZE:
-            raise ValueError("Invalid encrypted content length")
+            raise ValueError("invalid encrypted content length")
 
         self.nonce = content[:NONCE_SIZE]
         self.ciphertext = content[NONCE_SIZE:]
@@ -52,4 +52,4 @@ class ExportV1:
         try:
             return AESGCM(key).decrypt(self.nonce, self.ciphertext, AAD)
         except InvalidTag as error:
-            raise ValueError("Invalid password or corrupted export") from error
+            raise ValueError("invalid password or corrupted export") from error
