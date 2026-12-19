@@ -1,7 +1,7 @@
 [project]
 name = "proton-authenticator-decrypt"
 description = "A CLI to decrypt Proton Authenticator exports"
-version = "0.0.0"
+version = "1.0.0"
 authors = [{ name = "Hugo Marotta", email = "humtta@proton.me" }]
 
 license = "MIT"
