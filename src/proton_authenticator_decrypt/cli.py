@@ -1,5 +1,6 @@
 from argparse import ArgumentParser, ArgumentTypeError
 from getpass import getpass
+from importlib.metadata import version
 from pathlib import Path
 
 from .core import load_export, write_file
@@ -38,6 +39,13 @@ def _build_parser() -> ArgumentParser:
     """
     parser = ArgumentParser(
         description="Decrypt a password-protected Proton Authenticator export."
+    )
+
+    parser.add_argument(
+        "-v",
+        "--version",
+        action="version",
+        version=version("proton-authenticator-decrypt"),
     )
 
     parser.add_argument("input", type=_input_path, help="encrypted export file")
