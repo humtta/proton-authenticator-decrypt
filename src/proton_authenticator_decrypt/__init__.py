@@ -1,8 +1,8 @@
-from .cli import cli
+from .cli import run
 
 
 def main() -> None:
     """
     Run the CLI.
     """
-    cli()
+    run()
