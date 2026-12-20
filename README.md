@@ -12,13 +12,13 @@ A CLI for decrypting password-protected Proton Authenticator exports.
 Install with `uv`:
 
 ```sh
-uv tool install git+https://github.com/humtta/proton-authenticator-decrypt
+uv tool install proton-authenticator-decrypt
 ```
 
 Or with `pipx`:
 
 ```sh
-pipx install git+https://github.com/humtta/proton-authenticator-decrypt
+pipx install proton-authenticator-decrypt
 ```
 
 ## Usage
