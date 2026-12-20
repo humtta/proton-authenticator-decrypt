@@ -8,7 +8,8 @@
       "type": "uv run ty check .",
       "check": "devbox run format && devbox run lint && devbox run type",
 
-      "dev": "uv run pad ${@}"
+      "dev": "uv run pad ${@}",
+      "build": "uv build"
     }
   },
 
