@@ -1,6 +1,8 @@
 {
   "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.23.0/.schema/devbox.schema.json",
 
+  "env_from": ".env",
+
   "shell": {
     "scripts": {
       "format": "uv run ruff format .",
@@ -9,7 +11,8 @@
       "check": "devbox run format && devbox run lint && devbox run type",
 
       "dev": "uv run pad ${@}",
-      "build": "uv build"
+      "build": "uv build",
+      "publish": "uv publish --token ${PYPI_TOKEN}"
     }
   },
 
